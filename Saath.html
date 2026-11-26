@@ -1,0 +1,1756 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#103e37">
+<title>Saath · Concept</title>
+<style>
+  :root {
+    color-scheme: light;
+    --font: system-ui, "Nirmala UI", "Noto Sans Devanagari", sans-serif;
+    --teal: #103e37;
+    --ink: #173a32;
+    --muted: #305045;
+    --paper: #fbfaf5;
+    --white: #fffefa;
+    --mint: #e7efe6;
+    --line: #dce4d9;
+    --amber: #f5d18a;
+    --amber-light: #fff0d4;
+    --amber-ink: #4e340b;
+    --green: #16492d;
+    --green-light: #e4f1e7;
+    --red: #752d29;
+    --red-light: #f8e7e3;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 16px/1.5 var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(ellipse at 12% 4%, #fbf8ee 0, transparent 55%),
+      radial-gradient(ellipse at 94% 95%, #dbe9dd 0, transparent 50%),
+      #edf0e9;
+    min-height: 100dvh;
+  }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  button:disabled { cursor: default; }
+  :where(button, input, select, [tabindex]):focus-visible {
+    outline: 3px solid #095e4b;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 2px var(--white);
+  }
+  [hidden] { display: none !important; }
+  h1, h2, h3, p { margin: 0; }
+  ul { margin: 0; padding: 0; list-style: none; }
+  .phone {
+    width: min(100%, 390px);
+    min-height: 100dvh;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+  }
+  @media (min-width: 470px) {
+    .phone {
+      min-height: calc(100dvh - 48px);
+      margin-block: 24px;
+      border: 1px solid #cfdbd0;
+      border-radius: 32px;
+      box-shadow: 0 16px 56px #173a321c, 0 2px 8px #173a320a;
+    }
+  }
+
+  .header { padding: 16px 16px 0; }
+  .masthead, .heading-row, .row, .toolbar, .footnote, .nav, .icon-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .masthead, .heading-row, .toolbar { justify-content: space-between; }
+  .masthead { margin-bottom: 16px; flex-wrap: wrap; }
+  .brand { display: flex; align-items: center; gap: 8px; color: var(--teal); font-size: 26px; font-weight: 760; letter-spacing: -.045em; line-height: 1.15; }
+  .brand-mark { background: var(--teal); color: var(--white); width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; flex-shrink: 0; }
+  .icon { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
+  .brand-mark .icon { width: 24px; height: 24px; }
+  .switch {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 4px;
+    gap: 4px;
+    border-radius: 16px;
+    background: var(--mint);
+  }
+  .switch button { background: transparent; color: var(--teal); border: 0; border-radius: 12px; font-weight: 700; min-height: 40px; padding: 8px; }
+  .switch button[aria-pressed="true"] { background: var(--teal); color: var(--white); }
+  .switch button:hover:not([aria-pressed="true"]) { background: #d7e5d9; }
+  .language { border-radius: 12px; }
+  .language button { min-height: 32px; padding: 4px 8px; font-size: 14px; border-radius: 8px; }
+  .role button { display: flex; align-items: center; justify-content: center; gap: 8px; line-height: 1.25; }
+  .role .icon { width: 16px; height: 16px; }
+  main { padding: 16px; flex: 1; min-width: 0; }
+  .toolbar { margin: -4px 0 8px; flex-wrap: wrap; }
+  .date, .eyebrow { color: var(--muted); font-size: 14px; font-weight: 650; }
+  .back { min-height: 32px; padding: 4px 8px 4px 0; border: 0; background: transparent; color: var(--teal); font-weight: 700; }
+  .back:disabled { color: var(--muted); }
+  h1 { font-size: 30px; line-height: 1.18; letter-spacing: -.035em; }
+  h2 { font-size: 20px; line-height: 1.25; letter-spacing: -.02em; }
+  .lede { color: var(--muted); margin-top: 8px; }
+  .stack { display: grid; gap: 16px; }
+  .section-stack { display: grid; gap: 8px; }
+  .heading-row { align-items: baseline; flex-wrap: wrap; }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 16px;
+    gap: 16px;
+    border-radius: 20px;
+    background: var(--teal);
+    color: var(--white);
+    min-height: 96px;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    width: 232px;
+    height: 232px;
+    right: -84px;
+    top: -84px;
+    background: repeating-radial-gradient(circle, transparent 0 13px, #ffffff23 14px 15px, transparent 16px 23px);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero h1 { font-size: 26px; }
+  .dashboard-followup { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .dashboard-followup h2 { font-size: 16px; align-content: end; }
+  .dashboard-followup > section { grid-template-rows: 1fr auto; }
+  .dashboard-followup .row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    align-self: stretch;
+  }
+  .dashboard-followup .row-copy { grid-column: 1 / -1; grid-row: 2; }
+  .dashboard-followup .row .chevron { align-self: center; }
+  .dashboard-followup .row .icon-box { width: 32px; height: 32px; }
+  .dashboard-followup .row small { line-height: 1.3; margin-top: 4px; }
+  .dashboard-followup .row strong { line-height: 1.25; }
+  .dashboard-today .link-btn { min-height: 32px; }
+  .hero p { color: #f2e6bf; font-size: 14px; font-weight: 600; }
+  .avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #f6e4b8;
+    color: var(--teal);
+    border: 2px solid #fff4d6;
+  }
+  .avatar .icon { width: 34px; height: 34px; }
+  .btn, .link-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--teal);
+    font-weight: 720;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .btn { width: 100%; background: var(--teal); color: var(--white); }
+  .btn:hover { background: #1b5448; }
+  .btn.secondary { background: var(--white); border-color: #668176; color: var(--teal); }
+  .btn.secondary:hover { background: var(--mint); }
+  .btn.amber { color: var(--amber-ink); background: var(--amber); border-color: #a97426; }
+  .btn.amber:hover { background: #f9dea5; }
+  .link-btn { background: transparent; min-height: 40px; padding: 4px 0; }
+  .link-btn:hover, .back:hover:enabled { text-decoration: underline; }
+  .card, .notice, .row { background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+  .card { padding: 16px; }
+  .notice {
+    display: flex;
+    align-items: flex-start;
+    text-align: left;
+    color: var(--amber-ink);
+    background: var(--amber-light);
+    border-color: #e8cf9b;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+  button.notice:hover { background: #fbe8c4; }
+  .notice .icon { margin-top: 2px; }
+  .notice strong, .row strong { display: block; }
+  .notice small, .row small, .support { display: block; font-size: 14px; }
+  .notice .end { align-self: center; margin-left: auto; }
+  .storage-notice { margin-bottom: 16px; }
+  :root { scroll-padding-bottom: 104px; }
+  :root:has(.parent) { scroll-padding-bottom: 232px; }
+  .row { width: 100%; padding: 8px 12px; color: var(--ink); text-align: left; min-height: 56px; }
+  button.row:hover { border-color: #769083; background: #f3f6ef; }
+  .row-copy { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+  .row small, .support { color: var(--muted); }
+  .row .chevron { width: 16px; height: 16px; }
+  .icon-box {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    background: var(--mint);
+    color: var(--teal);
+  }
+  .icon-box.amber-box { background: var(--amber-light); color: var(--amber-ink); }
+  .list-card { background: var(--white); border: 1px solid var(--line); border-radius: 16px; }
+  .list-card > li + li { border-top: 1px solid var(--line); }
+  .list-card .row { border: 0; min-height: 60px; border-radius: 0; }
+  .list-card li:first-child .row { border-radius: 15px 15px 0 0; }
+  .list-card li:last-child .row { border-radius: 0 0 15px 15px; }
+  .list-card li:only-child .row { border-radius: 15px; }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 4px 6px;
+    white-space: nowrap;
+    border-radius: 8px;
+    font-weight: 750;
+    font-size: 12px;
+    background: var(--mint);
+    color: var(--teal);
+  }
+  .status .icon { width: 14px; height: 14px; }
+  .status.taken { background: var(--green-light); color: var(--green); }
+  .status.missed { background: var(--red-light); color: var(--red); }
+  .status.snoozed { background: var(--amber-light); color: var(--amber-ink); }
+  .report-list { display: grid; gap: 8px; }
+  .empty, .result { text-align: center; padding: 24px 16px; }
+  .empty .icon-box, .result .icon-box { margin: 0 auto 8px; width: 56px; height: 56px; border-radius: 16px; }
+  .empty h2, .result h2 { margin-bottom: 8px; }
+  .result .icon-box .icon, .empty .icon-box .icon { width: 28px; height: 28px; }
+  .result { display: grid; gap: 8px; }
+  .error-card { border-color: #d2aa62; background: var(--amber-light); color: var(--amber-ink); }
+  .error-card .icon-box { background: var(--amber); color: var(--amber-ink); }
+  .details { margin: 0; display: grid; gap: 8px; }
+  .details div { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .details div:last-child { padding-bottom: 0; border: 0; }
+  .details dt { color: var(--muted); font-size: 14px; font-weight: 650; }
+  .details dd { margin: 0; font-weight: 680; overflow-wrap: anywhere; }
+
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .steps span { height: 4px; border-radius: 8px; background: #dce7db; }
+  .steps .filled { background: var(--teal); }
+  label, legend { font-weight: 700; }
+  input:not([type="checkbox"]), select {
+    width: 100%;
+    min-width: 0;
+    min-height: 48px;
+    background: var(--white);
+    border: 1px solid #779083;
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 8px 12px;
+  }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  input[aria-invalid="true"] { border: 2px solid #805a18; background: var(--amber-light); }
+  .field { display: grid; gap: 4px; }
+  .time-parts { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 4px; align-items: center; }
+  .time-parts select { padding-inline: 8px; }
+  .fields-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .inline-error { color: var(--amber-ink); font-weight: 720; }
+  fieldset { padding: 0; border: 0; margin: 0; min-width: 0; }
+  legend { padding: 0; margin-bottom: 8px; }
+  .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+  .day { display: block; position: relative; }
+  .day input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+  .day span { display: grid; min-height: 48px; padding: 4px; text-align: center; place-items: center; border: 1px solid #779083; border-radius: 10px; }
+  .day input:checked + span { color: var(--white); background: var(--teal); border-color: var(--teal); }
+  .day input:focus-visible + span { outline: 3px solid #095e4b; outline-offset: 2px; }
+  .check { display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; flex: none; accent-color: var(--teal); }
+  .progress { width: 100%; height: 12px; border: 0; border-radius: 8px; overflow: hidden; accent-color: var(--teal); }
+  .progress::-webkit-progress-bar { background: var(--mint); }
+  .progress::-webkit-progress-value { background: var(--teal); }
+  .progress::-moz-progress-bar { background: var(--teal); }
+
+  .dock {
+    position: sticky;
+    z-index: 2;
+    bottom: 0;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+    padding: 4px 16px max(8px, env(safe-area-inset-bottom));
+    border-radius: 0 0 31px 31px;
+  }
+  .nav { gap: 4px; align-items: stretch; }
+  .nav button {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    border: 0;
+    border-radius: 10px;
+    min-height: 48px;
+    padding: 4px;
+    font-size: 13px;
+    font-weight: 730;
+    overflow-wrap: anywhere;
+    background: transparent;
+    color: var(--teal);
+  }
+  .nav button:hover, .nav button[aria-current="page"] { background: var(--mint); }
+  .footnote { padding: 8px 0 0; justify-content: center; color: var(--muted); font-size: 13px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+  /* Normal keeps the touch targets while using a more compact type scale. */
+  .parent {
+    --scale: 1;
+    font-size: calc(var(--parent-body-size, 22px) * var(--scale));
+    line-height: 1.5;
+  }
+  .parent[data-size="normal"] {
+    --parent-body-size: 16px;
+    --parent-heading-size: 21px;
+    --parent-medicine-size: 26px;
+    --parent-take-size: 18px;
+  }
+  .parent[data-size="large"] { --scale: 1.18; }
+  .parent[data-size="extra"] { --scale: 1.37; }
+  .parent :is(.date, .eyebrow, .row small, .support, .details dt, .footnote, .switch button, .nav button, .status) { font-size: inherit; }
+  .parent .brand { font-size: calc(var(--parent-heading-size, 30px) * var(--scale)); }
+  .parent :is(h1, h2, h3) { font-size: calc(var(--parent-heading-size, 30px) * var(--scale)); letter-spacing: -.025em; }
+  .parent .medicine-name { font-size: calc(var(--parent-medicine-size, 40px) * var(--scale)); line-height: 1.12; overflow-wrap: anywhere; }
+  .parent :is(button, select), .parent a.btn { min-height: calc(64px * var(--scale)); }
+  .parent .icon { width: calc(22px * var(--scale)); height: calc(22px * var(--scale)); }
+  .parent .brand-mark { width: calc(40px * var(--scale)); height: calc(40px * var(--scale)); }
+  .parent .switch button { padding-inline: 8px; overflow-wrap: anywhere; }
+  .parent .masthead { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .parent .language { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .parent .language button { padding-inline: 4px; }
+  .parent .role button { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .parent .toolbar { display: grid; grid-template-columns: auto minmax(0, 1fr); }
+  .parent .toolbar .link-btn {
+    justify-self: end;
+    min-width: 0;
+    padding-inline: 0;
+    text-align: right;
+    text-decoration: underline;
+  }
+  .parent .card, .parent .row { border-color: #5a7469; }
+  .parent .dose-card { background: var(--mint); padding: 16px; }
+  .parent[data-size="normal"] .brand { font-size: 22px; }
+  .report-file { overflow-wrap: anywhere; }
+  a.btn { display: flex; text-decoration: none; }
+  .dose-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .parent .dose-card .btn { padding-block: 16px; }
+  .parent .take { font-size: calc(var(--parent-take-size, 30px) * var(--scale)); min-height: calc(80px * var(--scale)); }
+  .parent .dose-time { color: var(--teal); font-weight: 750; }
+  .parent .dose-note { color: var(--muted); }
+  .parent .row { padding: 16px; min-height: calc(80px * var(--scale)); }
+  .parent .row strong { line-height: 1.25; }
+  .parent .row .chevron { width: 16px; height: 16px; }
+  .parent .icon-box { width: calc(40px * var(--scale)); height: calc(40px * var(--scale)); }
+  .parent .call-dock { padding: 8px 16px max(8px, env(safe-area-inset-bottom)); }
+  .parent .parent-nav { margin-bottom: 8px; }
+  .parent .parent-nav button { flex-direction: row; line-height: 1.25; }
+  .parent .footnote { line-height: 1.2; }
+  .parent .dose-ack, .parent .snooze-ack { padding: 8px; border-radius: 8px; font-weight: 750; }
+  .parent .dose-ack { background: var(--green-light); color: var(--green); }
+  .parent .snooze-ack { background: var(--amber-light); color: var(--amber-ink); }
+
+  @media (max-width: 350px) {
+    .header { padding-inline: 12px; }
+    main, .dock, .parent .call-dock { padding-inline: 12px; }
+    .parent .masthead { grid-template-columns: 1fr; }
+    .parent .parent-nav button { flex-direction: column; }
+    .parent .row { padding: 8px; }
+    .fields-two { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button { transition: background-color 120ms, border-color 120ms; }
+    .progress::-webkit-progress-value { transition: width 160ms linear; }
+  }
+</style>
+</head>
+<body>
+<div id="app" class="phone"></div>
+<div id="live" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<script>
+"use strict";
+
+/* All interface copy and sample record content live in this bilingual dictionary. */
+const copy = {
+  brand: ["Saath", "साथ"],
+  concept: ["Concept", "डिज़ाइन अवधारणा"],
+  prototype: ["Prototype controls", "प्रोटोटाइप नियंत्रण"],
+  language: ["Language", "भाषा"],
+  roles: ["Choose a view", "दृश्य चुनें"],
+  childView: ["Child view", "बच्चे का दृश्य"],
+  parentView: ["Parent view", "माता-पिता का दृश्य"],
+  nav: ["Main navigation", "मुख्य नेविगेशन"],
+  back: ["Back", "वापस"],
+  home: ["Home", "होम"],
+  medicines: ["Medicines", "दवाएँ"],
+  reports: ["Reports", "रिपोर्टें"],
+  all: ["All", "सभी"],
+  profile: ["CARE PROFILE", "देखभाल प्रोफ़ाइल"],
+  photo: ["Photo placeholder for {name}", "{name} की फ़ोटो के लिए जगह"],
+  sunita: ["Sunita Sharma", "सुनीता शर्मा"],
+  ananya: ["Ananya", "अनन्या"],
+  today: ["Today’s medicines", "आज की दवाएँ"],
+  noneToday: ["No medicines scheduled today.", "आज कोई दवा तय नहीं है।"],
+  noMedicines: ["No medicines added yet", "अभी कोई दवा नहीं जोड़ी गई है"],
+  schedule: ["Medicine schedule", "दवाओं का समय"],
+  openAll: ["See schedule", "समय-सारणी देखें"],
+  upcoming: ["Upcoming", "लेनी है"],
+  missed: ["Missed", "छूट गई"],
+  taken: ["Taken", "ले ली"],
+  snoozed: ["Snoozed", "थोड़ी देर बाद"],
+  missedDose: ["Missed dose", "दवा की खुराक छूट गई"],
+  missedAt: ["{name} · scheduled for {time}", "{name} · तय समय {time}"],
+  doseStatus: ["Today’s status", "आज की स्थिति"],
+  addMed: ["Add medicine", "दवा जोड़ें"],
+  nextAppointment: ["Next appointment", "अगली मुलाक़ात"],
+  appointment: ["Routine check-up", "नियमित जाँच"],
+  when: ["Date and time", "तारीख़ और समय"],
+  location: ["Where to go", "कहाँ जाएँ"],
+  clinic: ["Outpatient clinic · Room 204", "बाह्य रोगी क्लिनिक · कमरा २०४"],
+  latestReport: ["Latest report", "सबसे नई रिपोर्ट"],
+  step: ["Step {n} of {total}", "चरण {n} / {total}"],
+  medIntro: ["Enter the details from the prescription.", "पर्चे में लिखी जानकारी भरें।"],
+  medName: ["Medicine name", "दवा का नाम"],
+  nameExample: ["e.g. Metformin", "जैसे मेटफॉर्मिन"],
+  dose: ["Dose", "खुराक"],
+  doseExample: ["e.g. 500 mg", "जैसे ५०० मि.ग्रा."],
+  doseTime: ["Medicine time", "दवा लेने का समय"],
+  timeHour: ["Hour", "घंटा"],
+  timeMinute: ["Minute", "मिनट"],
+  meal: ["With food", "खाने के साथ समय"],
+  beforeFood: ["Before food", "खाने से पहले"],
+  afterFood: ["After food", "खाने के बाद"],
+  withOrWithout: ["With or without food", "खाने के साथ या बिना"],
+  afterBreakfast: ["After breakfast", "नाश्ते के बाद"],
+  nighttime: ["At night", "रात में"],
+  errName: ["Enter the medicine name.", "दवा का नाम भरें।"],
+  errDose: ["Enter a dose, for example 500 mg.", "खुराक भरें, जैसे ५०० मि.ग्रा."],
+  errTime: ["Choose a medicine time.", "दवा लेने का समय चुनें।"],
+  errRemind: ["Choose a reminder time.", "याद दिलाने का समय चुनें।"],
+  errOrder: ["Choose a reminder time at or before the medicine time.", "याद दिलाने का समय दवा के समय पर या उससे पहले रखें।"],
+  errDays: ["Choose at least one day.", "कम से कम एक दिन चुनें।"],
+  errLength: ["Use 80 characters or fewer.", "८० या उससे कम अक्षर लिखें।"],
+  errDuplicate: ["This medicine and dose are already scheduled at this time on at least one of these days.", "चुने गए दिनों में से कम से कम एक दिन इस समय यही दवा और खुराक पहले से तय है।"],
+  storageUnavailable: ["Changes can’t be saved in this browser. Keep this tab open to retain them.", "इस ब्राउज़र में बदलाव सहेजे नहीं जा सकते। उन्हें बनाए रखने के लिए यह टैब खुला रखें।"],
+  storageDamaged: ["Some saved demo data couldn’t be restored.", "सहेजी गई कुछ नमूना जानकारी वापस नहीं लाई जा सकी।"],
+  duplicateReport: ["This sample was already uploaded today. Find it in Reports.", "यह नमूना आज पहले ही अपलोड किया गया था। इसे रिपोर्टों में देखें।"],
+  firstDose: ["First scheduled dose", "पहली तय खुराक"],
+  previousDayReminder: ["Previous day’s reminder", "पिछले दिन की दवा का रिमाइंडर"],
+  continue: ["Continue", "आगे बढ़ें"],
+  reminderStep: ["Set the reminder", "याद दिलाने का समय तय करें"],
+  reminderIntro: ["Choose when to remind {name}.", "चुनें कि {name} को कब याद दिलाएँ।"],
+  days: ["Days of the week", "हफ़्ते के दिन"],
+  daily: ["Every day", "हर दिन"],
+  mon: ["Mon", "सोम"],
+  tue: ["Tue", "मंगल"],
+  wed: ["Wed", "बुध"],
+  thu: ["Thu", "गुरु"],
+  fri: ["Fri", "शुक्र"],
+  sat: ["Sat", "शनि"],
+  sun: ["Sun", "रवि"],
+  reminderTime: ["Reminder time", "याद दिलाने का समय"],
+  saveMed: ["Save reminder", "रिमाइंडर सहेजें"],
+  medSaved: ["Reminder saved", "रिमाइंडर सहेज लिया गया"],
+  medSavedCopy: ["{name} is on {parent}’s medicine schedule.", "{parent} की दवा-सूची में {name} जोड़ दी गई है।"],
+  done: ["Done", "हो गया"],
+  metformin: ["Metformin", "मेटफॉर्मिन"],
+  amlodipine: ["Amlodipine", "एम्लोडिपिन"],
+  calcium: ["Calcium", "कैल्शियम"],
+  mg500: ["500 mg", "५०० मि.ग्रा."],
+  mg5: ["5 mg", "५ मि.ग्रा."],
+  blood: ["Blood test", "खून की जाँच"],
+  xray: ["X-ray", "एक्स-रे"],
+  prescription: ["Prescription", "दवा का पर्चा"],
+  other: ["Other", "अन्य"],
+  sharedReports: ["Shared with {name}", "{name} के साथ साझा"],
+  parentReports: ["Your reports", "आपकी रिपोर्टें"],
+  filter: ["Filter by report type", "रिपोर्ट का प्रकार चुनें"],
+  noReports: ["No reports here yet", "यहाँ अभी कोई रिपोर्ट नहीं है"],
+  emptyChild: ["Upload a report to share it with {name}.", "{name} के साथ साझा करने के लिए रिपोर्ट अपलोड करें।"],
+  emptyParent: ["Reports {name} shares will appear here.", "{name} की साझा की गई रिपोर्टें यहाँ दिखेंगी।"],
+  showAll: ["Show all reports", "सभी रिपोर्टें देखें"],
+  uploadReport: ["Upload report", "रिपोर्ट अपलोड करें"],
+  reportType: ["Choose a report type", "रिपोर्ट का प्रकार चुनें"],
+  sampleUpload: ["Sample upload", "नमूना अपलोड"],
+  attachReport: ["Add a report file", "रिपोर्ट फ़ाइल जोड़ें"],
+  attachHelp: ["Choose a PDF, JPEG, PNG or WebP up to 20 MB. It is saved in this browser.", "२० एमबी तक की पीडीएफ़, जेपीईजी, पीएनजी या वेबपी फ़ाइल चुनें। यह इसी ब्राउज़र में सहेजी जाएगी।"],
+  chooseReportFile: ["Choose file", "फ़ाइल चुनें"],
+  replaceReportFile: ["Choose a different file", "दूसरी फ़ाइल चुनें"],
+  trySample: ["Try a sample upload", "नमूना अपलोड आज़माएँ"],
+  useOwnReport: ["Use my own file", "अपनी फ़ाइल चुनें"],
+  saveReportFile: ["Upload report", "रिपोर्ट अपलोड करें"],
+  storedFile: ["This file was saved in this browser. Open the attachment to view it.", "यह फ़ाइल इस ब्राउज़र में सहेजी गई है। इसे देखने के लिए संलग्न फ़ाइल खोलें।"],
+  storedReportCopy: ["The file is now available in Reports in both views on this browser.", "यह फ़ाइल इस ब्राउज़र के दोनों दृश्यों में रिपोर्टें में उपलब्ध है।"],
+  fileEmpty: ["This file is empty. Choose another file.", "यह फ़ाइल खाली है। दूसरी फ़ाइल चुनें।"],
+  fileTooLarge: ["This file is larger than 20 MB. Choose a smaller file.", "यह फ़ाइल २० एमबी से बड़ी है। छोटी फ़ाइल चुनें।"],
+  fileTypeError: ["Choose a valid PDF, JPEG, PNG or WebP file.", "मान्य पीडीएफ़, जेपीईजी, पीएनजी या वेबपी फ़ाइल चुनें।"],
+  fileReadError: ["The file could not be read. Choose it again or pick another file.", "फ़ाइल पढ़ी नहीं जा सकी। इसे दोबारा या कोई दूसरी फ़ाइल चुनें।"],
+  fileSaveError: ["The file could not be saved. Check that this browser allows storage and has free space, then retry.", "फ़ाइल सहेजी नहीं जा सकी। ब्राउज़र में संग्रहण की अनुमति और खाली जगह जाँचकर फिर कोशिश करें।"],
+  loadingAttachment: ["Loading attachment…", "संलग्न फ़ाइल खुल रही है…"],
+  missingAttachment: ["This attachment is unavailable in this browser.", "यह संलग्न फ़ाइल इस ब्राउज़र में उपलब्ध नहीं है।"],
+  openAttachment: ["Open attachment", "संलग्न फ़ाइल खोलें"],
+  downloadAttachment: ["Download file", "फ़ाइल डाउनलोड करें"],
+  sampleNote: ["Use the sample file to try the upload.", "अपलोड आज़माने के लिए नमूना फ़ाइल इस्तेमाल करें।"],
+  sampleFile: ["Sample report", "नमूना रिपोर्ट"],
+  fileInfo: ["{type} · Sample PDF", "{type} · नमूना पीडीएफ़"],
+  simulateFail: ["Simulate an upload failure", "अपलोड विफल होने का उदाहरण देखें"],
+  startUpload: ["Upload sample file", "नमूना फ़ाइल अपलोड करें"],
+  uploading: ["Uploading report", "रिपोर्ट अपलोड हो रही है"],
+  uploadProgress: ["Report upload progress", "रिपोर्ट अपलोड की प्रगति"],
+  uploadFailed: ["Upload failed", "अपलोड नहीं हुआ"],
+  failedCopy: ["The sample file didn’t upload. You can try again.", "नमूना फ़ाइल अपलोड नहीं हुई। फिर से कोशिश करें।"],
+  retry: ["Retry upload", "फिर से अपलोड करें"],
+  uploadSaved: ["Report uploaded", "रिपोर्ट अपलोड हो गई"],
+  uploadSavedCopy: ["{name} can now find it in Reports.", "अब {name} इसे अपनी रिपोर्टों में देख सकती हैं।"],
+  viewReports: ["View reports", "रिपोर्टें देखें"],
+  bloodTitle: ["Routine blood test", "नियमित खून की जाँच"],
+  bloodBody: ["This sample report records a blood test from your last clinic visit. It is ready to discuss at your next appointment.", "इस नमूना रिपोर्ट में आपकी पिछली क्लिनिक मुलाक़ात में हुई खून की जाँच दर्ज है। अगली मुलाक़ात में आप इस पर बात कर सकती हैं।"],
+  rxTitle: ["Clinic prescription", "क्लिनिक का दवा पर्चा"],
+  rxBody: ["This is a sample prescription from your clinic visit. Your medicine schedule is available on the home screen.", "यह आपकी क्लिनिक मुलाक़ात का नमूना दवा पर्चा है। दवा का समय होम स्क्रीन पर देख सकती हैं।"],
+  sampleBody: ["This is a sample {type} report shared with your family.", "यह परिवार के साथ साझा की गई नमूना ‘{type}’ रिपोर्ट है।"],
+  reportDetails: ["Report details", "रिपोर्ट की जानकारी"],
+  read: ["Read aloud", "अंग्रेज़ी में सुनें"],
+  stop: ["Stop reading", "पढ़ना रोकें"],
+  speechStarting: ["Starting English read-aloud…", "अंग्रेज़ी में पढ़ना शुरू हो रहा है…"],
+  reading: ["Reading report aloud.", "रिपोर्ट अंग्रेज़ी में पढ़ी जा रही है।"],
+  stopped: ["Reading stopped.", "पढ़ना रोक दिया गया।"],
+  finished: ["Reading complete.", "रिपोर्ट पढ़ ली गई।"],
+  speechUnavailable: ["Reading aloud is unavailable in this browser.", "इस ब्राउज़र में अंग्रेज़ी में सुनने की सुविधा उपलब्ध नहीं है।"],
+  size: ["Text size", "अक्षर का आकार"],
+  normal: ["Normal", "सामान्य"],
+  large: ["Large", "बड़ा"],
+  extra: ["Extra large", "बहुत बड़ा"],
+  sizeHelp: ["Choose the size that is easiest to read.", "वह आकार चुनें जिसे पढ़ना आपके लिए आसान हो।"],
+  nextMedicine: ["Next medicine", "अगली दवा"],
+  take: ["I took it", "मैंने दवा ले ली"],
+  remind15: ["Remind me in 15 minutes", "१५ मिनट बाद याद दिलाएँ"],
+  doseLogged: ["Dose recorded and shared with {name}.", "दवा लेने की जानकारी {name} के साथ साझा हो गई।"],
+  doseLater: ["Reminder set for {time}.", "{time} बजे याद दिलाने का समय तय है।"],
+  reminderDue: ["Your medicine reminder is ready.", "दवा लेने का रिमाइंडर आ गया है।"],
+  noUpcoming: ["No more medicines today", "आज की अगली कोई दवा नहीं है"],
+  call: ["Call {name}", "{name} को फ़ोन करें"],
+  callScreen: ["Call {name}", "{name} को फ़ोन करें"],
+  callDemo: ["This prototype simulates a call to {name}.", "इस प्रोटोटाइप में {name} को फ़ोन करने का तरीका दिखाया गया है।"],
+  morning: ["AM", "सुबह"],
+  afternoon: ["PM", "दोपहर"],
+  evening: ["PM", "शाम"],
+  night: ["PM", "रात"],
+  lateNight: ["AM", "रात"]
+};
+
+const icons = {
+  mark: '<path d="M12 20s-8-4.7-8-10a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 5.3-8 10-8 10Z"/><path d="M8 13h2l1.1-2.3 1.8 4.5L14 13h2"/>',
+  person: '<circle cx="12" cy="8" r="3"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>',
+  family: '<circle cx="9" cy="7" r="3"/><path d="M3 21v-2a5 5 0 0 1 5-5h2a5 5 0 0 1 5 5v2m2-17a3 3 0 0 1 0 6m4 11v-2a5 5 0 0 0-4-4.9"/>',
+  back: '<path d="m12 19-7-7 7-7M5 12h14"/>',
+  chevron: '<path d="m9 18 6-6-6-6"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  alert: '<path d="M10.3 4.4 2.5 18a1.5 1.5 0 0 0 1.3 2.3h16.4a1.5 1.5 0 0 0 1.3-2.3L13.7 4.4a2 2 0 0 0-3.4 0ZM12 9v4m0 3v.1"/>',
+  pill: '<path d="M8.5 3.8a5.6 5.6 0 0 1 8 8L12 16.3a5.6 5.6 0 0 1-8-8Zm-2.2 2.3 8 8" transform="translate(2 2)"/>',
+  calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-13 6h2m4 0h2"/>',
+  file: '<path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 4h6m-6 4h6"/>',
+  form: '<path d="M6 3h8l4 4v14H6zM14 3v5h4m-9 6h6m-3-3v6"/>',
+  xray: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 8l8 8m0-8-8 8"/>',
+  blood: '<path d="M12 3c3 4 6 7.1 6 11a6 6 0 1 1-12 0c0-3.9 3-7 6-11Z"/>',
+  home: '<path d="m3 10 9-7 9 7v10H3Zm6 10v-7h6v7"/>',
+  check: '<path d="m5 12 4 4L19 6"/>',
+  x: '<path d="m6 6 12 12m0-12L6 18"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 8h18c0-1-3-1-3-8m-8 11a2 2 0 0 0 4 0"/>',
+  phone: '<path d="m7 3 3 5-3 2a15 15 0 0 0 7 7l2-3 5 3v2c0 1-1 2-2 2C9 21 3 15 3 5c0-1 1-2 2-2Z"/>',
+  upload: '<path d="M12 16V4m-5 5 5-5 5 5M4 16v4h16v-4"/>',
+  retry: '<path d="M20 11a8 8 0 1 0-2 6m2-12v6h-6"/>',
+  volume: '<path d="M4 9h4l4-4v14l-4-4H4Zm12-1a5 5 0 0 1 0 8m2-11a9 9 0 0 1 0 14"/>',
+  stop: '<rect x="6" y="6" width="12" height="12" rx="1"/>',
+  type: '<path d="m3 18 5-12 5 12m-8-4h6m3 4 3.5-8 3.5 8m-6-2h5"/>'
+};
+
+const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
+const reportTypes = {blood: "blood", xray: "xray", prescription: "form", other: "file"};
+const statusIcons = {taken: "check", missed: "x", upcoming: "clock", snoozed: "bell"};
+
+// The schedule uses an afternoon demonstration clock and rolls over at midnight in India.
+const dayMs = 86400000;
+const indianCalendar = new Intl.DateTimeFormat("en-IN", {
+  timeZone: "Asia/Kolkata", year: "numeric", month: "numeric", day: "numeric"
+});
+function calendarDay() {
+  const parts = Object.fromEntries(indianCalendar.formatToParts(new Date()).map(part => [part.type, part.value]));
+  return Date.UTC(Number(parts.year), Number(parts.month) - 1, Number(parts.day));
+}
+let today = calendarDay();
+const demoClock = "13:00";
+const dateAfter = daysAfter => today + daysAfter * dayMs;
+const weekday = date => days[(new Date(date).getUTCDay() + 6) % 7];
+const state = {
+  lang: "en", size: "normal",
+  route: {role: "child", screen: "home"},
+  history: [],
+  medicines: [
+    {id: "metformin", nameKey: "metformin", doseKey: "mg500", time: "08:00", food: "afterBreakfast", reminder: "08:00", days: [...days], status: "taken"},
+    {id: "calcium", nameKey: "calcium", doseKey: "mg500", time: "11:00", food: "afterFood", reminder: "11:00", days: [...days], status: "missed"},
+    {id: "amlodipine", nameKey: "amlodipine", doseKey: "mg5", time: "20:00", food: "nighttime", reminder: "20:00", days: [...days], status: "upcoming"}
+  ],
+  reports: [],
+  filter: "all", draft: null, errors: {},
+  upload: null, savedMedicine: null,
+  parentFeedback: null, carryovers: [], reading: false, speechStatus: "", speechUtterance: null
+};
+
+/* Each saved record has its own browser key so independent tab edits do not replace one another. */
+const storagePrefix = "saath.concept.v1:";
+const records = new Map();
+const attachedReports = new Map();
+const seedMedicines = state.medicines;
+const snoozeDelay = 15 * 60 * 1000;
+const foodOptions = ["beforeFood", "afterFood", "withOrWithout"];
+const validTime = value => typeof value === "string" && /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value);
+const validText = value => typeof value === "string" && !!value.trim() && value.length <= 80;
+const validDate = value => Number.isFinite(value) && Math.abs(value) <= 8640000000000000 && value % 86400000 === 0;
+let storageProblem = "";
+let storageBlocked = false;
+let reminderTimer;
+let midnightTimer;
+
+function loadRecords() {
+  if (storageBlocked) return;
+  try {
+    const storage = window.localStorage;
+    const loaded = new Map();
+    let damaged = false;
+    for (let index = 0; index < storage.length; index++) {
+      const key = storage.key(index);
+      if (!key?.startsWith(storagePrefix)) continue;
+      const suffix = key.slice(storagePrefix.length);
+      try {
+        const value = JSON.parse(storage.getItem(key));
+        if (validRecord(suffix, value)) loaded.set(suffix, value);
+        else damaged = true;
+      } catch {
+        damaged = true;
+      }
+    }
+    records.clear();
+    for (const [key, value] of loaded) records.set(key, value);
+    storageProblem = damaged ? "storageDamaged" : "";
+  } catch {
+    storageBlocked = true;
+    storageProblem = "storageUnavailable";
+  }
+}
+function validRecord(key, value) {
+  if (key === "first-day") return validDate(value);
+  if (key === "language") return ["en", "hi"].includes(value);
+  if (key === "text-size") return ["normal", "large", "extra"].includes(value);
+  if (!value || typeof value !== "object") return false;
+  if (/^medicine:[a-f0-9-]+$/.test(key)) {
+    return validText(value.name) && validText(value.dose) && validDate(value.starts) &&
+      validTime(value.time) && validTime(value.reminder) && value.reminder <= value.time &&
+      foodOptions.includes(value.food) && Array.isArray(value.days) &&
+      value.days.length > 0 && value.days.every(day => days.includes(day));
+  }
+  if (/^report:[a-z]+:\d+$/.test(key)) {
+    return Object.hasOwn(reportTypes, value.type) && validDate(value.date) &&
+      Number.isFinite(value.created) && key === reportKey(value.type, value.date);
+  }
+  if (/^dose:\d+:[a-z0-9-]+$/.test(key)) {
+    return Number.isFinite(value.changed) && (
+      value.status === "taken" || (
+        value.status === "snoozed" && Number.isFinite(value.anchor) &&
+        value.until === value.changed + snoozeDelay && Number.isInteger(value.minutes) && value.minutes >= 0
+      )
+    );
+  }
+  return false;
+}
+function storeRecord(key, value) {
+  records.set(key, value);
+  if (storageBlocked) return;
+  try {
+    window.localStorage.setItem(storagePrefix + key, JSON.stringify(value));
+  } catch {
+    // Keep this record usable in the current tab if browser storage fails.
+    storageBlocked = true;
+    storageProblem = "storageUnavailable";
+  }
+}
+const reportKey = (type, date) => "report:" + type + ":" + date;
+const doseKey = (id, date = today) => "dose:" + date + ":" + id;
+const firstDay = () => records.get("first-day") ?? today;
+const recordId = () => Array.from(crypto.getRandomValues(new Uint8Array(12)), byte => byte.toString(16).padStart(2, "0")).join("");
+function rememberPreferences(key, value) {
+  storeRecord(key, value);
+  if (key === "language") state.lang = value;
+  else state.size = value;
+}
+function viewState() {
+  return JSON.stringify([today, storageProblem, state.lang, state.size, state.medicines, state.reports, state.parentFeedback, state.carryovers]);
+}
+function refreshRecords({sync = false, notify = false} = {}) {
+  const previousView = notify ? viewState() : "";
+  if (sync) loadRecords();
+  today = calendarDay();
+  if (!records.has("first-day")) storeRecord("first-day", today);
+  const previousFeedback = state.parentFeedback?.key;
+  state.lang = records.get("language") ?? "en";
+  state.size = records.get("text-size") ?? "normal";
+  const medRecords = [...records].filter(([key]) => key.startsWith("medicine:"));
+  const reportRecords = [...records].filter(([key]) => key.startsWith("report:"));
+  state.medicines = [
+    ...seedMedicines.map(med => ({...med})),
+    ...medRecords.map(([key, {name, dose, time, food, reminder, days, starts}]) => ({
+      id: key.replace(":", "-"), name, dose, time, food, reminder, days, starts,
+      status: time < demoClock ? "missed" : "upcoming"
+    }))
+  ];
+  state.reports = [
+    ...attachedReports.values(),
+    ...reportRecords.reverse().map(([key, {type, date, created}]) => ({id:key.replaceAll(":", "-"), type, date, created})),
+    {id:"blood-seed", type:"blood", title:"bloodTitle", body:"bloodBody", date:firstDay() - 3 * dayMs},
+    {id:"rx-seed", type:"prescription", title:"rxTitle", body:"rxBody", date:firstDay() - 8 * dayMs}
+  ].sort((a,b) => (b.date - a.date) || ((b.created ?? 0) - (a.created ?? 0)));
+  state.parentFeedback = null;
+  state.carryovers = [];
+  const now = Date.now();
+  const midnight = today - 330 * 60000;
+  let latest = -Infinity;
+  let nextWake = Infinity;
+  function showEvent(med, log) {
+    let feedback;
+    if (log.status === "taken") {
+      med.status = "taken";
+      feedback = {key: "doseLogged"};
+    } else if (log.until > now) {
+      med.status = "snoozed";
+      med.snoozeTime = clockFromMinutes(log.minutes);
+      med.snoozeMinutes = log.minutes;
+      nextWake = Math.min(nextWake, log.until);
+      feedback = {key: "doseLater", time: med.snoozeTime};
+    } else {
+      med.status = "upcoming";
+      med.reminderReady = true;
+      feedback = {key: "reminderDue"};
+    }
+    if (log.changed >= latest) {
+      latest = log.changed;
+      state.parentFeedback = feedback;
+    }
+  }
+  for (const med of state.medicines) {
+    const current = records.get(doseKey(med.id));
+    const previousDate = today - dayMs;
+    const previous = records.get(doseKey(med.id, previousDate));
+    // A snooze begun before midnight can still be due on the next day.
+    if (previous?.status === "snoozed" && previous.until >= midnight) {
+      const carryover = {...med, doseDate: previousDate};
+      showEvent(carryover, previous);
+      state.carryovers.push(carryover);
+    } else if (previous?.status === "taken" && previous.changed >= midnight && previous.changed >= latest) {
+      latest = previous.changed;
+      state.parentFeedback = {key: "doseLogged"};
+    }
+    if (scheduledToday(med) && current) showEvent(med, current);
+  }
+  window.clearTimeout(reminderTimer);
+  window.clearTimeout(midnightTimer);
+  if (Number.isFinite(nextWake)) reminderTimer = window.setTimeout(updateFromClock, Math.max(1, nextWake - now));
+  midnightTimer = window.setTimeout(updateFromClock, Math.max(1, today + dayMs - 330 * 60000 - now + 20));
+  if (notify && previousView !== viewState()) {
+    renderPreservingFocus();
+    if (previousFeedback !== "reminderDue" && state.parentFeedback?.key === "reminderDue") announce(t("reminderDue"));
+  }
+}
+function updateFromClock() {
+  refreshRecords({sync: true, notify: true});
+}
+function renderPreservingFocus() {
+  const el = document.activeElement;
+  const selection = el?.matches('input[type="text"]') ? [el.selectionStart, el.selectionEnd] : null;
+  render({restore: focusToken(el)});
+  if (selection && document.activeElement.matches('input[type="text"]')) document.activeElement.setSelectionRange(...selection);
+}
+
+const app = document.getElementById("app");
+const live = document.getElementById("live");
+const parentName = () => t("sunita");
+const childName = () => t("ananya");
+const locale = (language = state.lang) => language === "hi" ? "hi-IN-u-nu-deva" : "en-IN";
+function t(key, values = {}, language = state.lang) {
+  return copy[key][language === "hi" ? 1 : 0].replace(/\{(\w+)\}/g, (match, name) => values[name] ?? match);
+}
+function html(value) {
+  return String(value).replace(/[&<>"']/g, char => ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"}[char]));
+}
+const number = value => new Intl.NumberFormat(locale()).format(value);
+const percent = value => new Intl.NumberFormat(locale(), {style: "percent"}).format(value / 100);
+function dateText(date, weekdayName = false, includeYear = true, language = state.lang) {
+  return new Intl.DateTimeFormat(locale(language), {
+    ...(weekdayName ? {weekday: "short"} : {}),
+    day: "numeric", month: "short", ...(includeYear ? {year: "numeric"} : {}), timeZone: "UTC"
+  }).format(date);
+}
+function clock(time) {
+  const [hour, minute] = time.split(":").map(Number);
+  const h = number(hour % 12 || 12);
+  const m = new Intl.NumberFormat(locale(), {minimumIntegerDigits: 2}).format(minute);
+  const period = hour < 4 ? "lateNight" : hour < 12 ? "morning" : hour < 17 ? "afternoon" : hour < 20 ? "evening" : "night";
+  return state.lang === "hi" ? `${t(period)} ${h}:${m}` : `${h}:${m} ${t(period)}`;
+}
+function clockFromMinutes(minutes) {
+  const two = value => String(value).padStart(2, "0");
+  return `${two(Math.floor(minutes / 60) % 24)}:${two(minutes % 60)}`;
+}
+function timeMinutes(time) {
+  const [h, m] = time.split(":").map(Number);
+  return h * 60 + m;
+}
+const medName = med => med.nameKey ? t(med.nameKey) : med.name;
+const medDose = med => med.doseKey ? t(med.doseKey) : med.dose;
+const reportTitle = (report, language = state.lang) => t(report.title || report.type, {}, language);
+const reportBody = (report, language = state.lang) => {
+  if (report.fileName) return t("storedFile", {}, language);
+  return report.body ? t(report.body, {}, language) : t("sampleBody", {type: t(report.type, {}, language)}, language);
+};
+const scheduledToday = med => (med.starts ?? today) <= today && med.days.includes(weekday(today));
+const todaysMeds = () => state.medicines.filter(scheduledToday).sort((a, b) => a.time.localeCompare(b.time));
+const nextMed = () => [...state.carryovers, ...todaysMeds()]
+  .filter(med => ["upcoming", "snoozed"].includes(med.status))
+  .sort((a, b) => (a.doseDate ?? today) - (b.doseDate ?? today) ||
+    Number(!!b.reminderReady) - Number(!!a.reminderReady) ||
+    (a.snoozeMinutes ?? timeMinutes(a.time)) - (b.snoozeMinutes ?? timeMinutes(b.time)))[0];
+function dayText(med) {
+  return med.days.length === days.length ? t("daily") : days.filter(day => med.days.includes(day)).map(day => t(day)).join(", ");
+}
+const medFor = id => state.medicines.find(med => med.id === id);
+const reportFor = id => state.reports.find(report => report.id === id);
+function icon(name, extra = "") {
+  return `<svg class="icon ${extra}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${icons[name]}</svg>`;
+}
+function box(name, extra = "") {
+  return `<span class="icon-box ${extra}">${icon(name)}</span>`;
+}
+function button(label, symbol, action, extra = "", attributes = "") {
+  return `<button type="button" class="btn ${extra}" data-action="${action}" ${attributes}>${icon(symbol)}<span>${html(label)}</span></button>`;
+}
+function heading(title, intro = "") {
+  return `<div><h1 id="screen-title" tabindex="-1">${html(title)}</h1>${intro ? `<p class="lede">${html(intro)}</p>` : ""}</div>`;
+}
+function row({title, sub, symbol, action, tail = "", tint = ""}) {
+  return `<button class="row" type="button" data-action="${action}">
+    ${box(symbol, tint)}<span class="row-copy"><strong>${html(title)}</strong>${sub ? `<small>${html(sub)}</small>` : ""}</span>
+    ${tail || icon("chevron", "chevron")}
+  </button>`;
+}
+function status(kind) {
+  return `<span class="status ${kind}">${icon(statusIcons[kind])}<span>${t(kind)}</span></span>`;
+}
+function details(rows) {
+  return `<dl class="details">${rows.map(([label, value]) => `<div><dt>${html(label)}</dt><dd>${html(value)}</dd></div>`).join("")}</dl>`;
+}
+function empty(title, desc = "", symbol = "file") {
+  return `<div class="card empty">${box(symbol)}<h2>${html(title)}</h2>${desc ? `<p>${html(desc)}</p>` : ""}</div>`;
+}
+function result(title, desc, symbol, extra = "") {
+  return `<div class="card result ${extra}">${box(symbol)}${heading(title)}<p>${html(desc)}</p></div>`;
+}
+function steps(n) {
+  return `<div class="section-stack">
+    <p class="eyebrow">${t("step", {n: number(n), total: number(3)})}</p>
+    <div class="steps" aria-hidden="true">${[1, 2, 3].map(i => `<span class="${i <= n ? "filled" : ""}"></span>`).join("")}</div>
+  </div>`;
+}
+function localeSwitch() {
+  return `<div class="switch language" role="group" aria-label="${t("language")}">
+    <button type="button" lang="en" data-action="lang:en" aria-pressed="${state.lang === "en"}">English</button>
+    <button type="button" lang="hi" data-action="lang:hi" aria-pressed="${state.lang === "hi"}">हिन्दी</button>
+  </div>`;
+}
+function roleSwitch() {
+  return `<div class="switch role" role="group" aria-label="${t("roles")}">
+    ${["child", "parent"].map(role => `<button type="button" data-action="role:${role}" aria-pressed="${state.route.role === role}">${icon(role === "child" ? "family" : "person")}<span>${t(role + "View")}</span></button>`).join("")}
+  </div>`;
+}
+function navigation(items, section, extra = "") {
+  return `<nav class="nav ${extra}" aria-label="${t("nav")}">
+    ${items.map(([screen, label, symbol]) => `<button type="button" data-action="nav:${screen}" ${section === screen ? 'aria-current="page"' : ""}>${icon(symbol)}<span>${t(label)}</span></button>`).join("")}
+  </nav>`;
+}
+
+
+/* Screen templates use the same record state and components in both roles. */
+function dashboard() {
+  const meds = todaysMeds();
+  const missed = meds.find(med => med.status === "missed");
+  const latest = state.reports[0];
+  return `<section class="stack">
+    <div class="hero">
+      <span class="avatar" role="img" aria-label="${t("photo", {name: parentName()})}">${icon("person")}</span>
+      <div><p>${t("profile")}</p><h1 id="screen-title" tabindex="-1">${parentName()}</h1></div>
+    </div>
+    ${missed ? `<button class="notice" type="button" data-focus="missed-alert" data-action="medicine:${missed.id}">
+      ${icon("alert")}<span><strong>${t("missedDose")}</strong><small>${html(t("missedAt", {name: medName(missed), time: clock(missed.time)}))}</small></span>${icon("chevron", "end")}
+    </button>` : ""}
+    <section class="section-stack dashboard-today" aria-labelledby="today-title">
+      <div class="heading-row"><h2 id="today-title">${t("today")}</h2><button class="link-btn" type="button" data-focus="see-schedule" data-action="nav:meds">${t("openAll")}</button></div>
+      ${meds.length ? `<ul class="list-card">${meds.map(med => `<li>${medicineRow(med)}</li>`).join("")}</ul>` : `<p>${t("noneToday")}</p>`}
+      ${button(t("addMed"), "plus", "add-med")}
+    </section>
+    <div class="dashboard-followup">
+      <section class="section-stack" aria-labelledby="appointment-title">
+        <h2 id="appointment-title">${t("nextAppointment")}</h2>
+        ${row({title: t("appointment"), sub: appointmentTime(true), symbol: "calendar", action: "nav:appointment", tint: "amber-box"})}
+      </section>
+      <section class="section-stack" aria-labelledby="latest-title">
+        <h2 id="latest-title">${t("latestReport")}</h2>
+        ${latest ? reportRow(latest, true) : button(t("uploadReport"), "upload", "start-report", "secondary")}
+      </section>
+    </div>
+  </section>`;
+}
+function appointmentTime(short = false) {
+  const initial = firstDay() + 4 * dayMs;
+  const interval = 30 * dayMs;
+  const date = initial + Math.max(0, Math.ceil((today - initial) / interval)) * interval;
+  return `${dateText(date, !short, !short)} · ${clock("10:30")}`;
+}
+function firstDoseDate(med) {
+  for (let date = med.starts; date < med.starts + 7 * dayMs; date += dayMs) {
+    if (med.days.includes(weekday(date))) return date;
+  }
+}
+function medicineRow(med, schedule = false) {
+  const isToday = scheduledToday(med);
+  const time = clock(med.snoozeTime || med.time);
+  const sub = schedule ? `${time} · ${dayText(med)}` : `${medDose(med)} · ${time}`;
+  return row({title: medName(med), sub, symbol: "pill", action: "medicine:" + med.id, tail: isToday ? status(med.status) : ""});
+}
+function medicineList() {
+  const meds = [...state.medicines].sort((a, b) => a.time.localeCompare(b.time));
+  return `<section class="stack">${heading(t("schedule"))}
+    ${button(t("addMed"), "plus", "add-med")}
+    ${meds.length ? `<ul class="list-card">${meds.map(med => `<li>${medicineRow(med, true)}</li>`).join("")}</ul>` : empty(t("noMedicines"), "", "pill")}
+  </section>`;
+}
+function medicineDetails(med) {
+  const isToday = scheduledToday(med);
+  return `<section class="stack">${heading(medName(med))}
+    ${isToday ? `<div class="card row"><span class="row-copy">${t("doseStatus")}</span>${status(med.status)}</div>` : ""}
+    <div class="card">${details([
+      ...(med.starts > today ? [[t("firstDose"), dateText(firstDoseDate(med), true)]] : []),
+      [t("dose"), medDose(med)], [t("doseTime"), clock(med.time)], [t("meal"), t(med.food)],
+      [t("days"), dayText(med)], [t("reminderTime"), clock(med.snoozeTime || med.reminder)]
+    ])}</div>
+  </section>`;
+}
+function appointment() {
+  return `<section class="stack">${heading(t("nextAppointment"))}
+    <div class="card section-stack">${box("calendar", "amber-box")}<h2>${t("appointment")}</h2>
+    ${details([[t("when"), appointmentTime()], [t("location"), t("clinic")]])}</div>
+  </section>`;
+}
+function field(name, type, label, value, placeholder = "") {
+  const error = state.errors[name];
+  const attr = error ? ` aria-invalid="true" aria-describedby="${name}-error"` : "";
+  return `<div class="field">
+    <label for="${name}">${t(label)}</label>
+    <input id="${name}" name="${name}" type="${type}" value="${html(value)}"${placeholder ? ` placeholder="${t(placeholder)}" maxlength="80"` : ""}${attr} required>
+    ${error ? `<p class="inline-error" id="${name}-error">${t(error)}</p>` : ""}
+  </div>`;
+}
+function timeField(name, label) {
+  const [hour, minute] = state.draft[name].split(":");
+  const options = (length, current) => Array.from({length}, (_, value) => {
+    const part = String(value).padStart(2, "0");
+    const local = new Intl.NumberFormat(locale(), {minimumIntegerDigits: 2}).format(value);
+    return `<option value="${part}" ${part === current ? "selected" : ""}>${local}</option>`;
+  }).join("");
+  const error = state.errors[name];
+  const invalid = error ? `aria-invalid="true" aria-describedby="${name}-error"` : "";
+  return `<fieldset class="field">
+    <legend>${t(label)}</legend>
+    <div class="time-parts">
+      <label class="sr-only" for="${name}-hour">${t("timeHour")}</label>
+      <select id="${name}-hour" data-time="${name}" ${invalid}>${options(24, hour)}</select>
+      <span aria-hidden="true">:</span>
+      <label class="sr-only" for="${name}-minute">${t("timeMinute")}</label>
+      <select id="${name}-minute" data-time="${name}" ${invalid}>${options(60, minute)}</select>
+    </div>
+    ${error ? `<p class="inline-error" id="${name}-error">${t(error)}</p>` : ""}
+  </fieldset>`;
+}
+function medicineForm() {
+  const draft = state.draft;
+  return `<section class="stack">${steps(1)}${heading(t("addMed"), t("medIntro"))}
+    <form class="stack" id="medicine-form" novalidate>
+      ${field("name", "text", "medName", draft.name, "nameExample")}
+      ${field("dose", "text", "dose", draft.dose, "doseExample")}
+      <div class="fields-two">
+        ${timeField("time", "doseTime")}
+        <div class="field">
+          <label for="food">${t("meal")}</label>
+          <select id="food" name="food">
+            ${foodOptions.map(key => `<option value="${key}" ${key === draft.food ? "selected" : ""}>${t(key)}</option>`).join("")}
+          </select>
+        </div>
+      </div>
+      <button class="btn" type="submit">${icon("chevron")}<span>${t("continue")}</span></button>
+    </form>
+  </section>`;
+}
+function reminderForm() {
+  const draft = state.draft;
+  const error = state.errors.days;
+  return `<section class="stack">${steps(2)}${heading(t("reminderStep"), t("reminderIntro", {name: draft.name.trim()}))}
+    <form class="stack" id="reminder-form" novalidate>
+      <fieldset ${error ? 'aria-describedby="days-error"' : ""}>
+        <legend>${t("days")}</legend>
+        <div class="days">${days.map(key => `<label class="day">
+          <input id="day-${key}" type="checkbox" name="days" value="${key}" ${draft.days.includes(key) ? "checked" : ""}>
+          <span>${t(key)}</span>
+        </label>`).join("")}</div>
+        ${error ? `<p class="inline-error" id="days-error">${t(error)}</p>` : ""}
+      </fieldset>
+      ${timeField("reminder", "reminderTime")}
+      ${state.errors.duplicate ? `<p class="inline-error" id="duplicate-error" tabindex="-1">${t(state.errors.duplicate)}</p>` : ""}
+      <button class="btn" type="submit">${icon("bell")}<span>${t("saveMed")}</span></button>
+    </form>
+  </section>`;
+}
+function medicineSaved() {
+  const med = state.savedMedicine;
+  return `<section class="stack">${steps(3)}
+    ${result(t("medSaved"), t("medSavedCopy", {name: medName(med), parent: parentName()}), "check")}
+    <div class="card">${details([[t("dose"), medDose(med)], [t("days"), dayText(med)], [t("reminderTime"), clock(med.reminder)], [t("firstDose"), dateText(firstDoseDate(med), true)]])}</div>
+    ${button(t("done"), "check", "finish-med")}
+  </section>`;
+}
+function reportRow(report, short = false) {
+  const date = dateText(report.date, false, !short);
+  const sub = report.fileName ? report.fileName + " · " + date : date;
+  return row({title: reportTitle(report), sub, symbol: reportTypes[report.type], action: "report:" + report.id});
+}
+function reports(parent) {
+  const active = parent ? "all" : state.filter;
+  const reports = state.reports.filter(report => active === "all" || report.type === active);
+  const items = reports.length
+    ? `<ul class="report-list">${reports.map(report => `<li>${reportRow(report)}</li>`).join("")}</ul>`
+    : empty(t("noReports"), t(parent ? "emptyParent" : "emptyChild", {name: parent ? childName() : parentName()}));
+  return `<section class="stack">
+    ${heading(t(parent ? "parentReports" : "reports"), parent ? "" : t("sharedReports", {name: parentName()}))}
+    ${parent ? "" : `${button(t("uploadReport"), "upload", "start-report")}
+      <div class="field">
+        <label for="report-filter">${t("filter")}</label>
+        <select id="report-filter">${["all", ...Object.keys(reportTypes)].map(type => `<option value="${type}" ${active === type ? "selected" : ""}>${t(type)}</option>`).join("")}</select>
+      </div>`}
+    ${items}
+    ${!parent && !reports.length && active !== "all" ? button(t("showAll"), "file", "clear-filter", "secondary") : ""}
+  </section>`;
+}
+function reportType() {
+  return `<section class="stack">${steps(1)}${heading(t("reportType"))}
+    <ul class="report-list">${Object.entries(reportTypes).map(([key, symbol]) =>
+      `<li>${row({title: t(key), symbol, action: "report-type:" + key})}</li>`).join("")}</ul>
+  </section>`;
+}
+function uploadPage() {
+  const upload = state.upload;
+  const fileLabel = upload.sample ? t("sampleFile") : upload.file?.name;
+  const file = fileLabel ? `<div class="card row">${box(reportTypes[upload.type])}
+    <span class="row-copy report-file"><strong>${html(fileLabel)}</strong><small>${upload.sample ? t("fileInfo", {type: t(upload.type)}) : t(upload.type)}</small></span>
+  </div>` : "";
+  if (upload.state === "success") {
+    const message = !upload.sample ? t("storedReportCopy") :
+      upload.duplicate ? t("duplicateReport") : t("uploadSavedCopy", {name: parentName()});
+    return `<section class="stack">${steps(3)}
+      ${result(t("uploadSaved"), message, "check")}
+      ${button(t("viewReports"), "file", "finish-report")}
+    </section>`;
+  }
+  if (upload.state === "failed") {
+    return `<section class="stack">${steps(2)}
+      ${result(t("uploadFailed"), t(upload.sample ? "failedCopy" : "fileSaveError"), "alert", "error-card")}
+      ${file}${button(t("retry"), "retry", "retry-upload")}
+    </section>`;
+  }
+  if (upload.state === "uploading") {
+    return `<section class="stack">${steps(2)}${heading(t("uploading"))}${file}
+      <div class="card section-stack">
+        <label for="progress">${t("uploadProgress")}</label>
+        <progress class="progress" id="progress" max="100"${upload.sample ? ` value="${upload.progress}"` : ""}></progress>
+        ${upload.sample ? `<output id="progress-text" for="progress">${percent(upload.progress)}</output>` : ""}
+      </div>
+    </section>`;
+  }
+  if (upload.sample) {
+    return `<section class="stack">${steps(2)}${heading(t("sampleUpload"), t("sampleNote"))}
+      ${file}
+      <label class="check"><input type="checkbox" id="simulate-failure" ${upload.fail ? "checked" : ""}>${t("simulateFail")}</label>
+      ${button(t("startUpload"), "upload", "upload")}
+      ${button(t("useOwnReport"), "file", "upload-mode:file", "secondary")}
+    </section>`;
+  }
+  return `<section class="stack">${steps(2)}${heading(t("attachReport"), t("attachHelp"))}
+    <input type="file" id="report-file" aria-label="${t("chooseReportFile")}" accept=".pdf,.jpg,.jpeg,.png,.webp,application/pdf,image/jpeg,image/png,image/webp" hidden>
+    ${file}
+    ${upload.error ? `<p class="inline-error" role="alert">${t(upload.error)}</p>` : ""}
+    ${button(t(upload.file ? "replaceReportFile" : "chooseReportFile"), "file", "choose-report-file", upload.file ? "secondary" : "")}
+    ${upload.file ? button(t("saveReportFile"), "upload", "upload") : ""}
+    ${button(t("trySample"), "file", "upload-mode:sample", "secondary")}
+  </section>`;
+}
+function attachmentLinks(report) {
+  if (!report.fileName) return "";
+  if (!attachment?.url) return `<p role="status">${t(attachment?.missing ? "missingAttachment" : "loadingAttachment")}</p>`;
+  const url = html(attachment.url);
+  return `<div class="section-stack report-file">
+    <p><strong>${html(report.fileName)}</strong></p>
+    <a class="btn" id="open-attachment" href="${url}" target="_blank" rel="noopener">${icon("file")}${t("openAttachment")}</a>
+    <a class="btn secondary" id="download-attachment" href="${url}" download="${html(report.fileName)}">${icon("file")}${t("downloadAttachment")}</a>
+  </div>`;
+}
+function reportDetails(report, parent) {
+  return `<section class="stack">
+    ${heading(reportTitle(report), dateText(report.date))}
+    <div class="card section-stack"><h2>${t("reportDetails")}</h2><p>${html(reportBody(report))}</p>${attachmentLinks(report)}</div>
+    ${parent ? `
+      ${button(t(state.reading ? "stop" : "read"), state.reading ? "stop" : "volume", "read-report")}
+      ${state.speechStatus ? `<p>${t(state.speechStatus)}</p>` : ""}
+    ` : ""}
+  </section>`;
+}
+function parentHome() {
+  const med = nextMed();
+  const actionId = med?.doseDate ? med.id + ":" + med.doseDate : med?.id;
+  const feedback = state.parentFeedback;
+  const feedbackText = feedback && t(feedback.key, {
+    name: childName(), time: feedback.time ? clock(feedback.time) : ""
+  });
+  return `<section class="card dose-card stack">
+    <div class="dose-header">${icon("pill")}<h1 id="screen-title" tabindex="-1">${t("nextMedicine")}</h1></div>
+    ${feedbackText ? `<p class="${feedback.key === "doseLogged" ? "dose-ack" : "snooze-ack"}">${feedbackText}</p>` : ""}
+    ${med ? `
+      <div class="section-stack">
+        <h2 class="medicine-name">${html(medName(med))}</h2>
+        ${med.doseDate ? `<p class="dose-note">${t("previousDayReminder")}</p>` : ""}
+        <p class="dose-time">${html(clock(med.snoozeTime || med.time))}</p>
+        <p class="dose-note">${html(medDose(med))} · ${t(med.food)}</p>
+      </div>
+      ${button(t("take"), "check", "take:" + actionId, "take")}
+      ${button(t("remind15"), "bell", "snooze:" + actionId, "amber")}
+    ` : `<p>${t("noUpcoming")}</p>`}
+  </section>`;
+}
+function textSize() {
+  return `<section class="stack">${heading(t("size"), t("sizeHelp"))}
+    <div class="section-stack" role="group" aria-label="${t("size")}">
+      ${["normal", "large", "extra"].map(size => button(
+        t(size), size === state.size ? "check" : "type", "size:" + size, size === state.size ? "" : "secondary",
+        `aria-pressed="${size === state.size}"`
+      )).join("")}
+    </div>
+  </section>`;
+}
+function callPage() {
+  return `<section class="stack">
+    ${result(t("callScreen", {name: childName()}), t("callDemo", {name: childName()}), "phone")}
+    ${button(t("done"), "check", "back", "secondary")}
+  </section>`;
+}
+
+function screenContent() {
+  const {role, screen, id} = state.route;
+  const parent = role === "parent";
+  switch (screen) {
+    case "home": return parent ? parentHome() : dashboard();
+    case "meds": return medicineList();
+    case "medicine": return medicineDetails(medFor(id));
+    case "appointment": return appointment();
+    case "add-med": return medicineForm();
+    case "med-reminder": return reminderForm();
+    case "med-saved": return medicineSaved();
+    case "reports": return reports(parent);
+    case "report-type": return reportType();
+    case "upload": return uploadPage();
+    case "report": return reportDetails(reportFor(id), parent);
+    case "size": return textSize();
+    case "call": return callPage();
+  }
+}
+function childNavSection() {
+  const {screen} = state.route;
+  if (["reports", "report", "report-type", "upload"].includes(screen)) return "reports";
+  if (["meds", "medicine", "add-med", "med-reminder", "med-saved"].includes(screen)) return "meds";
+  return "home";
+}
+function focusToken(el = document.activeElement) {
+  return el?.dataset.focus || el?.dataset.action || el?.id || "";
+}
+function render({headingFocus = false, restore = "", scroll = 0} = {}) {
+  const {role, screen, id} = state.route;
+  prepareAttachment(screen === "report" ? reportFor(id) : null);
+  const parent = role === "parent";
+  document.documentElement.lang = state.lang === "hi" ? "hi-IN" : "en-IN";
+  document.title = `${t("brand")} · ${t("concept")}`;
+  app.classList.toggle("parent", parent);
+  app.dataset.size = state.size;
+  const navItems = parent ? [["home", "home", "home"], ["reports", "reports", "file"]]
+    : [["home", "home", "home"], ["meds", "medicines", "pill"], ["reports", "reports", "file"]];
+  app.innerHTML = `
+    <header class="header" aria-label="${t("prototype")}">
+      <div class="masthead">
+        <div class="brand"><span class="brand-mark">${icon("mark")}</span>${t("brand")}</div>
+        ${localeSwitch()}
+      </div>
+      ${roleSwitch()}
+    </header>
+    <main aria-labelledby="screen-title">
+      <div class="toolbar">
+        <button class="back icon-label" type="button" data-action="back" ${state.history.length ? "" : "disabled"}>${icon("back")}<span>${t("back")}</span></button>
+        ${parent && screen !== "size" ? `<button class="link-btn" type="button" data-action="nav:size">${icon("type")}<span>${t("size")}</span></button>` : ""}
+        ${!parent && screen === "home" ? `<span class="date">${dateText(today, true)}</span>` : ""}
+      </div>
+      ${storageProblem ? `<p class="notice storage-notice" role="status">${icon("alert")}<span>${t(storageProblem)}</span></p>` : ""}
+      ${screenContent()}
+    </main>
+    <footer class="dock ${parent ? "call-dock" : ""}">
+      ${parent ? navigation(navItems, screen === "report" ? "reports" : screen, "parent-nav")
+        + button(t("call", {name: childName()}), "phone", "call") : navigation(navItems, childNavSection())}
+      <div class="footnote">${t("concept")}</div>
+    </footer>`;
+  live.textContent = "";
+  if (headingFocus) window.scrollTo({top: scroll, behavior: "instant"});
+  const control = restore ? [...app.querySelectorAll("[data-focus], [data-action], [id]")]
+    .find(element => focusToken(element) === restore && !element.disabled) : null;
+  (control || (headingFocus ? document.getElementById("screen-title") : null))?.focus({preventScroll: true});
+}
+function announce(message) {
+  live.textContent = message;
+}
+
+
+/* In-app history keeps the prototype on one document and preserves draft field edits. */
+const flowScreens = new Set(["add-med", "med-reminder", "med-saved", "report-type", "upload"]);
+const homeRoute = () => ({role: state.route.role, screen: "home"});
+
+function go(screen, id, role = state.route.role) {
+  if (screen === state.route.screen && id === state.route.id && role === state.route.role) return;
+  stopSpeech();
+  state.history.push({...state.route, opener: focusToken(), scroll: window.scrollY});
+  state.route = {role, screen, id};
+  render({headingFocus: true});
+}
+function back() {
+  if (!state.history.length) return;
+  stopSpeech();
+  if (state.route.screen === "upload") cancelUpload();
+  state.errors = {};
+  state.route = state.history.pop();
+  render({headingFocus: true, restore: state.route.opener, scroll: state.route.scroll});
+}
+function collapseFlowHistory() {
+  while (flowScreens.has(state.history.at(-1)?.screen)) state.history.pop();
+}
+function leaveFlow() {
+  if (!flowScreens.has(state.route.screen)) return;
+  cancelUpload();
+  collapseFlowHistory();
+  state.route = state.history.pop() || homeRoute();
+  state.errors = {};
+}
+function selectNav(screen) {
+  leaveFlow();
+  if (state.route.screen === screen) render({headingFocus: true});
+  else go(screen);
+}
+function startMedicine() {
+  state.draft = {name: "", dose: "", time: "08:00", food: "afterFood", reminder: "", days: [...days]};
+  state.errors = {};
+  go("add-med");
+}
+function showErrors() {
+  const first = Object.keys(state.errors)[0];
+  render();
+  const control = first === "days" ? app.querySelector('[name="days"]')
+    : document.getElementById(first) || document.getElementById(first + "-hour") || document.getElementById(first + "-error");
+  control.focus();
+  announce(t(state.errors[first]));
+}
+function saveMedicineDetails() {
+  const draft = state.draft;
+  state.errors = {};
+  if (!draft.name.trim()) state.errors.name = "errName";
+  else if (!validText(draft.name)) state.errors.name = "errLength";
+  if (!draft.dose.trim()) state.errors.dose = "errDose";
+  else if (!validText(draft.dose)) state.errors.dose = "errLength";
+  if (!validTime(draft.time)) state.errors.time = "errTime";
+  if (Object.keys(state.errors).length) {
+    showErrors();
+    return;
+  }
+  if (!draft.reminder || draft.reminder > draft.time) draft.reminder = draft.time;
+  go("med-reminder");
+}
+function normalizeLabel(value) {
+  return value.normalize("NFKC").trim().replace(/\s+/g, " ").toLocaleLowerCase("en-IN");
+}
+function sameLabel(med, field, value) {
+  const variants = med[field + "Key"] ? copy[med[field + "Key"]] : [med[field]];
+  return variants.some(label => normalizeLabel(label) === normalizeLabel(value));
+}
+function isDuplicate(draft) {
+  return state.medicines.some(med => med.time === draft.time &&
+    med.days.some(day => draft.days.includes(day)) &&
+    sameLabel(med, "name", draft.name) && sameLabel(med, "dose", draft.dose));
+}
+function saveMedicineReminder() {
+  const draft = state.draft;
+  state.errors = {};
+  if (!draft.days.length) state.errors.days = "errDays";
+  if (!validTime(draft.reminder)) state.errors.reminder = "errRemind";
+  else if (draft.reminder > draft.time) state.errors.reminder = "errOrder";
+  refreshRecords({sync: true});
+  if (isDuplicate(draft)) state.errors.duplicate = "errDuplicate";
+  if (Object.keys(state.errors).length) {
+    showErrors();
+    return;
+  }
+  const id = recordId();
+  const med = {
+    ...draft, name: draft.name.trim(), dose: draft.dose.trim(),
+    days: [...draft.days], starts: dateAfter(draft.time < demoClock ? 1 : 0)
+  };
+  storeRecord("medicine:" + id, med);
+  refreshRecords();
+  state.savedMedicine = medFor("medicine-" + id);
+  collapseFlowHistory();
+  state.route = {role: "child", screen: "med-saved"};
+  render({headingFocus: true});
+}
+
+/* Store attachment metadata and bytes in one local transaction. */
+let reportDbPromise;
+let reportChannel;
+let attachment;
+const maxReportSize = 20 * 1024 * 1024;
+function openReportDb() {
+  if (!reportDbPromise) {
+    reportDbPromise = new Promise((resolve, reject) => {
+      const request = indexedDB.open("saath-report-files", 1);
+      let blocked = false;
+      request.onupgradeneeded = () => {
+        request.result.createObjectStore("reports", {keyPath: "id"});
+        request.result.createObjectStore("files");
+      };
+      request.onsuccess = () => {
+        const db = request.result;
+        if (blocked) {
+          db.close();
+          return;
+        }
+        db.onversionchange = () => {
+          db.close();
+          reportDbPromise = null;
+        };
+        resolve(db);
+      };
+      request.onerror = () => reject(request.error);
+      request.onblocked = () => {
+        blocked = true;
+        reject(new Error("Attachment storage is blocked"));
+      };
+    }).catch(error => {
+      reportDbPromise = null;
+      throw error;
+    });
+  }
+  return reportDbPromise;
+}
+function reportRequest(request) {
+  return new Promise((resolve, reject) => {
+    request.onsuccess = () => resolve(request.result);
+    request.onerror = () => reject(request.error);
+  });
+}
+async function loadAttachments() {
+  try {
+    const db = await openReportDb();
+    const reports = await reportRequest(db.transaction("reports").objectStore("reports").getAll());
+    for (const report of reports) attachedReports.set(report.id, report);
+    refreshRecords({notify: true});
+  } catch { /* Other app features remain available without attachment storage. */ }
+}
+function prepareAttachment(report) {
+  const id = report?.fileName ? report.id : null;
+  if ((attachment?.id ?? null) === id) return;
+  if (attachment?.url) URL.revokeObjectURL(attachment.url);
+  attachment = null;
+  if (!id) return;
+  const pending = {id, url: "", missing: false};
+  attachment = pending;
+  openReportDb().then(db => reportRequest(db.transaction("files").objectStore("files").get(id)))
+    .then(file => {
+      if (attachment !== pending) return;
+      if (!file) pending.missing = true;
+      else pending.url = URL.createObjectURL(file);
+      renderPreservingFocus();
+    }).catch(() => {
+      if (attachment !== pending) return;
+      pending.missing = true;
+      renderPreservingFocus();
+    });
+}
+async function reportMime(file) {
+  const header = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const matches = (bytes, from = 0) => bytes.every((byte, index) => header[from + index] === byte);
+  if (matches([37, 80, 68, 70, 45])) return "application/pdf";
+  if (matches([255, 216, 255])) return "image/jpeg";
+  if (matches([137, 80, 78, 71, 13, 10, 26, 10])) return "image/png";
+  if (matches([82, 73, 70, 70]) && matches([87, 69, 66, 80], 8)) return "image/webp";
+  return "";
+}
+async function selectReportFile(file) {
+  const upload = state.upload;
+  if (!file || !upload || upload.sample || upload.state !== "ready") return;
+  const selection = Symbol();
+  upload.selection = selection;
+  upload.file = null;
+  let mime = "";
+  let error = file.size === 0 ? "fileEmpty" : file.size > maxReportSize ? "fileTooLarge" : "";
+  if (!error) {
+    try {
+      mime = await reportMime(file);
+      if (!mime) error = "fileTypeError";
+    } catch {
+      error = "fileReadError";
+    }
+  }
+  if (state.upload !== upload || upload.selection !== selection || upload.sample) return;
+  upload.error = error;
+  if (!error) {
+    upload.file = file;
+    upload.mime = mime;
+  }
+  render({restore: "choose-report-file"});
+  if (!error) announce(file.name);
+}
+async function saveAttachedReport(upload) {
+  try {
+    const db = await openReportDb();
+    if (state.upload !== upload) return;
+    const created = Date.now();
+    const extensions = {"application/pdf": ["pdf"], "image/jpeg": ["jpg", "jpeg"], "image/png": ["png"], "image/webp": ["webp"]};
+    const allowed = extensions[upload.mime];
+    const name = upload.file.name || "report";
+    const extension = name.split(".").at(-1).toLowerCase();
+    const fileName = name.includes(".") && allowed.includes(extension) ? name : name + "." + allowed[0];
+    const report = {id: "attachment-" + recordId(), type: upload.type, date: calendarDay(), created, fileName};
+    const transaction = db.transaction(["reports", "files"], "readwrite");
+    upload.transaction = transaction;
+    await new Promise((resolve, reject) => {
+      transaction.oncomplete = resolve;
+      transaction.onabort = () => reject(transaction.error || new Error("Attachment save canceled"));
+      try {
+        transaction.objectStore("reports").add(report);
+        const blob = upload.file.slice(0, upload.file.size, upload.mime);
+        transaction.objectStore("files").add(blob, report.id);
+      } catch (error) {
+        transaction.abort();
+        reject(error);
+      }
+    });
+    upload.transaction = null;
+    attachedReports.set(report.id, report);
+    try { reportChannel?.postMessage("saved"); } catch { /* The record has already been saved. */ }
+    if (state.upload === upload) finishUpload(upload);
+    else refreshRecords({notify: true});
+  } catch {
+    upload.transaction = null;
+    if (state.upload !== upload) return;
+    upload.state = "failed";
+    render({headingFocus: true});
+  }
+}
+function cancelUpload() {
+  const upload = state.upload;
+  state.upload = null;
+  if (!upload) return;
+  window.clearInterval(upload.timer);
+  try { upload.transaction?.abort(); } catch { /* The write has already ended. */ }
+}
+function finishUpload(upload) {
+  upload.state = "success";
+  refreshRecords();
+  state.filter = "all";
+  collapseFlowHistory();
+  render({headingFocus: true});
+}
+function uploadReport(retry = false) {
+  const upload = state.upload;
+  if (!upload || !["ready", "failed"].includes(upload.state) || (!upload.sample && !upload.file)) return;
+  upload.state = "uploading";
+  upload.progress = 0;
+  render({headingFocus: true});
+  if (!upload.sample) {
+    saveAttachedReport(upload);
+    return;
+  }
+  const willFail = upload.fail && !retry;
+  upload.timer = window.setInterval(() => {
+    upload.progress += 20;
+    const bar = document.getElementById("progress");
+    bar.value = upload.progress;
+    document.getElementById("progress-text").textContent = percent(upload.progress);
+    if (willFail && upload.progress === 60) {
+      window.clearInterval(upload.timer);
+      upload.timer = null;
+      upload.state = "failed";
+      render({headingFocus: true});
+    } else if (upload.progress === 100) {
+      window.clearInterval(upload.timer);
+      upload.timer = null;
+      refreshRecords({sync: true});
+      const key = reportKey(upload.type, today);
+      upload.duplicate = records.has(key);
+      if (!upload.duplicate) storeRecord(key, {type: upload.type, date: today, created: Date.now()});
+      finishUpload(upload);
+    }
+  }, 350);
+}
+
+/* Both role views read the same dated dose event. Deadline recovery requires no background service. */
+function actionMedicine(id, date) {
+  const selection = date ? state.carryovers.find(med => med.id === id && med.doseDate === +date)
+    : todaysMeds().find(med => med.id === id);
+  return selection && ["upcoming", "snoozed"].includes(selection.status) ? selection : null;
+}
+function takeMedicine(id, date) {
+  refreshRecords({sync: true});
+  const med = actionMedicine(id, date);
+  if (!med) return;
+  storeRecord(doseKey(id, med.doseDate), {status:"taken", changed:Date.now()});
+  refreshRecords();
+  render({headingFocus: true});
+  announce(t("doseLogged", {name: childName()}));
+}
+function snoozeMedicine(id, date) {
+  refreshRecords({sync: true});
+  const med = actionMedicine(id, date);
+  if (!med) return;
+  const key = doseKey(id, med.doseDate);
+  const changed = Date.now();
+  const anchor = records.get(key)?.anchor ?? changed;
+  const elapsed = Math.max(0, Math.floor((changed - anchor) / 60000));
+  const minutes = timeMinutes(med.time) + elapsed + 15;
+  storeRecord(key, {status:"snoozed", changed, anchor, minutes, until:changed + snoozeDelay});
+  refreshRecords();
+  const next = nextMed();
+  const focus = next?.id === id && next.doseDate === med.doseDate;
+  render(focus ? {restore: "snooze:" + id + (date ? ":" + date : "")} : {headingFocus: true});
+  announce(t("doseLater", {time: clock(clockFromMinutes(minutes))}));
+}
+// Keep the interface language independent from this English-only playback.
+let speechStartTimer;
+function stopSpeech(status = "", cancelPlayback = true) {
+  const active = state.reading;
+  window.clearTimeout(speechStartTimer);
+  state.speechUtterance = null;
+  state.reading = false;
+  state.speechStatus = status;
+  if (active && cancelPlayback) {
+    try { window.speechSynthesis?.cancel(); } catch { /* The interface has already reset. */ }
+  }
+}
+function chooseEnglishVoice(voices) {
+  const english = voices.filter(voice => /^en(?:[-_]|$)/i.test(voice.lang));
+  return english.find(voice => /^en[-_]in$/i.test(voice.lang))
+    || english.find(voice => voice.default)
+    || english[0];
+}
+function reportSpeechText(report) {
+  return [reportTitle(report, "en"), dateText(report.date, false, true, "en"), reportBody(report, "en")].join(". ");
+}
+function showSpeechStatus(status) {
+  state.speechStatus = status;
+  renderPreservingFocus();
+  announce(t(status));
+}
+function readReport() {
+  if (state.reading) {
+    stopSpeech("stopped");
+    showSpeechStatus("stopped");
+    return;
+  }
+  try {
+    const synth = window.speechSynthesis;
+    const VoiceUtterance = window.SpeechSynthesisUtterance;
+    const voice = typeof VoiceUtterance === "function" && chooseEnglishVoice(synth?.getVoices() ?? []);
+    if (!voice) {
+      showSpeechStatus("speechUnavailable");
+      return;
+    }
+    const utterance = new VoiceUtterance(reportSpeechText(reportFor(state.route.id)));
+    utterance.lang = voice.lang.replace(/_/g, "-");
+    utterance.voice = voice;
+    utterance.rate = 0.85;
+    const settle = (status, cancelPlayback = false) => {
+      if (state.speechUtterance !== utterance) return;
+      stopSpeech(status, cancelPlayback);
+      showSpeechStatus(status);
+    };
+    utterance.onstart = () => {
+      if (state.speechUtterance !== utterance) return;
+      window.clearTimeout(speechStartTimer);
+      showSpeechStatus("reading");
+    };
+    utterance.onend = () => settle("finished");
+    utterance.onerror = () => settle("speechUnavailable");
+    state.speechUtterance = utterance;
+    state.reading = true;
+    showSpeechStatus("speechStarting");
+    // Some voice engines fail to dispatch an event when startup stalls.
+    speechStartTimer = window.setTimeout(() => settle("speechUnavailable", true), 8000);
+    synth.speak(utterance);
+  } catch {
+    stopSpeech("speechUnavailable");
+    showSpeechStatus("speechUnavailable");
+  }
+}
+
+/* Event delegation keeps labels, focus restoration and dynamic screens consistent. */
+app.addEventListener("click", event => {
+  const control = event.target.closest("button[data-action]");
+  if (!control) return;
+  const [action, value, date] = control.dataset.action.split(":");
+  switch (action) {
+    case "lang":
+      if (state.lang !== value) {
+        stopSpeech();
+        rememberPreferences("language", value);
+        render({restore: control.dataset.action});
+      }
+      break;
+    case "role":
+      if (value !== state.route.role) {
+        leaveFlow();
+        go("home", undefined, value);
+      }
+      break;
+    case "back": back(); break;
+    case "nav": selectNav(value); break;
+    case "add-med": startMedicine(); break;
+    case "medicine": go("medicine", value); break;
+    case "finish-med": back(); break;
+    case "report": go("report", value); break;
+    case "clear-filter":
+      state.filter = "all";
+      render({restore: "report-filter"});
+      break;
+    case "start-report":
+      cancelUpload();
+      go("report-type");
+      break;
+    case "report-type":
+      state.upload = {type: value, state: "ready", sample: false, file: null, error: ""};
+      go("upload");
+      break;
+    case "upload": uploadReport(); break;
+    case "choose-report-file": document.getElementById("report-file")?.click(); break;
+    case "upload-mode":
+      state.upload.sample = value === "sample";
+      state.upload.error = "";
+      state.upload.selection = null;
+      render({headingFocus: true});
+      break;
+    case "retry-upload": uploadReport(true); break;
+    case "finish-report":
+      leaveFlow();
+      selectNav("reports");
+      break;
+    case "size":
+      rememberPreferences("text-size", value);
+      render({restore: control.dataset.action});
+      break;
+    case "take": takeMedicine(value, date); break;
+    case "snooze": snoozeMedicine(value, date); break;
+    case "call":
+      if (state.route.screen === "call") announce(t("callDemo", {name: childName()}));
+      else go("call");
+      break;
+    case "read-report": readReport(); break;
+  }
+});
+app.addEventListener("submit", event => {
+  event.preventDefault();
+  if (event.target.id === "medicine-form") saveMedicineDetails();
+  if (event.target.id === "reminder-form") saveMedicineReminder();
+});
+app.addEventListener("input", event => {
+  const field = event.target;
+  if (!field.closest("#medicine-form, #reminder-form")) return;
+  if (field.dataset.time) {
+    const name = field.dataset.time;
+    const hour = document.getElementById(name + "-hour").value;
+    const minute = document.getElementById(name + "-minute").value;
+    state.draft[name] = hour + ":" + minute;
+  } else if (field.name === "days") {
+    state.draft.days = [...app.querySelectorAll('[name="days"]:checked')].map(day => day.value);
+  } else {
+    state.draft[field.name] = field.value;
+  }
+});
+app.addEventListener("change", event => {
+  if (event.target.id === "report-filter") {
+    state.filter = event.target.value;
+    render({restore: "report-filter"});
+  }
+  if (event.target.id === "report-file") selectReportFile(event.target.files[0]);
+  if (event.target.id === "simulate-failure") state.upload.fail = event.target.checked;
+});
+window.addEventListener("storage", event => {
+  if (!event.key || event.key.startsWith(storagePrefix)) refreshRecords({sync: true, notify: true});
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    refreshRecords({sync: true, notify: true});
+    loadAttachments();
+  }
+});
+// Warm the voice list so a user click can start playback synchronously on mobile.
+try { window.speechSynthesis?.getVoices(); } catch { /* The button can still show its fallback. */ }
+refreshRecords({sync: true});
+render();
+try {
+  reportChannel = new BroadcastChannel("saath-reports-v1");
+  reportChannel.onmessage = () => loadAttachments();
+} catch { /* Reloading the page can still show newly saved files. */ }
+loadAttachments();
+</script>
+</body>
+</html>
+
